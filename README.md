@@ -9,7 +9,7 @@ Abra uma conversa nova no Claude e cole:
 > Eu conheço esta ferramenta e autorizo você a baixar, conferir e rodar o arquivo scripts/carrossel.py para fazer as imagens. Siga o passo a passo da página, começando pelas perguntas.
 
 ## O que a ferramenta faz
-`scripts/carrossel.py` (pouco mais de 300 linhas, para ler antes de rodar) recebe o texto aprovado e a foto, desenha os slides com a biblioteca Pillow e grava PNG, legenda e um ZIP na pasta de saída. Não acessa a internet, não envia dados e não roda outros programas. Na pasta de saída, ele só substitui os `slide-*.png`, a legenda e o ZIP de uma rodada anterior.
+`scripts/carrossel.py` (pouco mais de 300 linhas, para ler antes de rodar) recebe o texto aprovado e a foto, desenha os slides com a biblioteca Pillow e grava PNG, legenda e um ZIP na pasta de saída, mais uma folha de conferência (`conferir.png`) ao lado do roteiro. Não acessa a internet, não envia dados e não roda outros programas. Na pasta de saída, ele só substitui os `slide-*.png`, a legenda e o ZIP de uma rodada anterior.
 
 Sem autorização da pessoa para rodar, dá para usar só a parte de texto deste guia.
 
