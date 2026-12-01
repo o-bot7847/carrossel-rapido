@@ -62,21 +62,33 @@ Três caminhos **de verdade diferentes**, cada um com um molde diferente da tabe
 - **Marcar consulta** é convite para conversar com um psiquiatra, sem preço, vaga nem promessa.
 - "Escolhe você": B se ela quer compartilhamento, D se quer conversa. Se ela escrever a própria frase, use a dela. Se já disse o pedido antes, confirme a frase pronta em uma linha.
 
-### Passo 5. Pedir foto, nome e @ (a última pergunta)
+### Passo 5. Pedir foto, nome, @ e cores (a última pergunta)
 **Você não tem como saber isso. Nunca adivinhe, não procure na internet e não use o nome da conta do Claude.** Peça só o que ainda não veio:
 
 > Última coisa! Para o post sair com a sua cara, me mande:
 >
-> **1. Sua foto.** Clique no **+** e anexe. De preferência, a mesma do seu perfil, com o rosto bem visível. Se não quiser foto, escreva "sem foto" e eu uso suas iniciais.
+> **1. Uma foto sua.** Clique no **+** e anexe. Pode ser qualquer uma em que apareça o seu rosto. Se não quiser foto, escreva "sem foto" e eu uso as iniciais do seu nome.
 >
 > **2. Seu nome**, escrito igualzinho está no Instagram.
 >
 > **3. Seu @**, igualzinho está no Instagram.
+>
+> **4. As cores do post:**
+> A) fundo branco
+> B) fundo preto
+> C) **as minhas cores.** Escreva quais são ("verde e bege") ou anexe uma imagem em que elas aparecem: um post seu, seu logo, seu cartão de visita.
 
 - Copie nome e @ **letra por letra**: acento, maiúscula, ponto, número e sublinhado. Não acrescente "Dr." nem "Dra." se a pessoa não escreveu.
 - Se vier um print do perfil, leia o nome e o @ no print e confirme em uma linha antes de seguir. O print não serve de foto: peça a foto, ou use as iniciais se ela preferir.
-- Se vier mais de uma foto, pergunte qual usar. Faltou só a foto e a pessoa não disse "sem foto"? Peça a foto uma vez.
+- Olhe cada imagem: rosto é a foto do perfil; logo, post ou cartão é para as cores. Se vierem duas fotos de rosto, pergunte qual usar. Faltou só a foto e a pessoa não disse "sem foto"? Peça a foto uma vez.
 - Se ela ainda não disse como quer e falar "pode escolher", use as iniciais, mas nome e @ são obrigatórios.
+- Não respondeu as cores? Use o fundo branco e siga. Disse só "minhas cores" sem dizer quais? Pergunte só isso.
+
+**Como montar as cores (opção C)**
+- Imagem: rode `python3 /tmp/carrossel/scripts/carrossel.py --cores ARQUIVO` **e olhe a imagem**. Use as cores da marca, não as da pele, da foto de fundo ou da tela do celular.
+- Palavras: escolha o tom elegante daquela cor ("verde" de consultório, não verde-limão). Código de cor (#...): use exatamente.
+- `fundo`: a cor mais clara da marca (bege, gelo, rosé). `texto`: a mais escura. `destaque`: a mais marcante, que não seja a mesma do texto. Faltou a clara? Use um tom bem clarinho da cor principal. Faltou a escura? Use um tom bem escuro dela. Não traga cor que não é da pessoa.
+- Pediu "fundo colorido": a cor principal vira `fundo` e o texto fica claro.
 
 ### Passo 6. Fazer as imagens
 Com carrossel, último slide, nome, @ e foto (ou "sem foto") na mão, grave `/tmp/carrossel-novo/roteiro.json`:
@@ -86,6 +98,7 @@ Com carrossel, último slide, nome, @ e foto (ou "sem foto") na mão, grave `/tm
   "arroba": "@perfil",
   "foto": "/mnt/user-data/uploads/ARQUIVO-DA-FOTO",
   "tema": "claro",
+  "cores": null,
   "selo": false,
   "slides": ["texto do slide 1", "texto do slide 2 com **destaque**", "..."],
   "legenda": "texto da legenda"
@@ -93,12 +106,14 @@ Com carrossel, último slide, nome, @ e foto (ou "sem foto") na mão, grave `/tm
 ```
 - `foto`: sem foto, use `null`.
 - `selo` (o azul de verificado): `true` **só** se a pessoa disser que o perfil dela é verificado.
-- `tema`: "escuro" só se pedirem.
+- `tema`: "claro" no A, "escuro" no B.
+- `cores`: `null` no A e no B. No C: `{"fundo": "#F6F1E7", "texto": "#1F3A34", "destaque": "#B5673E"}` com as cores da pessoa.
 - Use o texto **exatamente** como foi aprovado. Linha em branco entre ideias = `\n\n`. No máximo 1 `**destaque**` por slide, e só em metade dos slides.
 
 ```bash
 python3 /tmp/carrossel/scripts/carrossel.py /tmp/carrossel-novo/roteiro.json
 ```
+- `AVISO_COR`: a ferramenta ajustou o tom para o texto ficar legível. Pode seguir.
 - `PROBLEMA:` corrija só o trecho apontado e rode de novo.
 - `AVISO_FOTO` com arquivo .heic: `pip install -q pillow-heif` e rode de novo.
 - `OK`: **olhe a imagem do CONFERIR.** Rosto cortado no círculo, texto estranho ou errado? Ajuste.
@@ -106,7 +121,7 @@ python3 /tmp/carrossel/scripts/carrossel.py /tmp/carrossel-novo/roteiro.json
 ### Passo 7. Entregar
 Mostre as imagens `slide-01.png` em diante (em `/mnt/user-data/outputs/`), na ordem, e o `carrossel.zip`. Depois:
 
-> Pronto! Seu carrossel está aqui em cima. **No celular**, baixe as imagens uma por uma. **No computador**, baixe o arquivo "carrossel" com todas. Leia tudo antes de postar: quem assina é você.
+> Pronto! Seu carrossel está aqui em cima. **No celular**, baixe as imagens uma por uma. **No computador**, baixe o arquivo "carrossel" com todas. Leia tudo antes de postar: quem assina é você. Quer mudar alguma cor? É só me dizer.
 >
 > **Legenda para copiar:**
 

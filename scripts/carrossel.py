@@ -1,4 +1,5 @@
 """Carrossel estilo post do X. Uso: python3 carrossel.py <roteiro.json> [pasta-de-saida]
+      python3 carrossel.py --cores <imagem>   -> mostra as cores da imagem
 Sai 0 se tudo certo; 1 se o texto precisa mudar (linhas PROBLEMA dizem o que)."""
 import json
 import math
@@ -95,7 +96,74 @@ def altura(linhas, tam):
     return sum(tam * 1.34 if linha else tam * 0.72 for linha in linhas)
 
 
-def avatar(caminho, nome, tam=118):
+def rgb(h):
+    h = str(h).strip().lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if not re.fullmatch(r"[0-9a-fA-F]{6}", h):
+        raise ValueError(h)
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def hexa(c):
+    return "#%02X%02X%02X" % tuple(round(v) for v in c)
+
+
+def contraste(a, b):
+    def lum(c):
+        v = [x / 255 / 12.92 if x / 255 <= .03928 else ((x / 255 + .055) / 1.055) ** 2.4 for x in rgb(c)]
+        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+    x, y = sorted((lum(a), lum(b)), reverse=True)
+    return (x + .05) / (y + .05)
+
+
+def misturar(a, b, p):
+    return hexa([x * p + y * (1 - p) for x, y in zip(rgb(a), rgb(b))])
+
+
+def legivel(cor, fundo, minimo):
+    """Escurece ou clareia a cor, só o necessário, até dar leitura sobre o fundo."""
+    alvo = max(("#0F1419", "#FFFFFF"), key=lambda c: contraste(c, fundo))
+    for k in range(0, 21):
+        nova = misturar(alvo, cor, k / 20)
+        if contraste(nova, fundo) >= minimo:
+            return nova
+    return alvo
+
+
+def paleta(r):
+    """(fundo, texto, cinza, destaque, problemas)."""
+    cores = r.get("cores")
+    if not cores:
+        f, t, c = TEMAS.get(r.get("tema", "claro"), TEMAS["claro"])
+        return f, t, c, t, []
+    try:
+        f, t, d = (hexa(rgb(cores[k])) for k in ("fundo", "texto", "destaque"))
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return "", "", "", "", ["cores: preciso de fundo, texto e destaque no formato #RRGGBB"]
+    t2, d2 = legivel(t, f, 7), legivel(d, f, 4.5)
+    if (t2, d2) != (t, d):
+        print(f"AVISO_COR: ajustei para dar leitura (texto {t} -> {t2}; destaque {d} -> {d2})")
+    return f, t2, legivel(misturar(t2, f, .62), f, 4.5), d2, []
+
+
+def mostrar_cores(caminho):
+    if str(caminho).lower().endswith((".heic", ".heif")):
+        import pillow_heif
+        pillow_heif.register_heif_opener()
+    im = Image.open(caminho).convert("RGBA")
+    base = Image.new("RGBA", im.size, "white")
+    base.alpha_composite(im)
+    im = base.convert("RGB")
+    im.thumbnail((200, 200))
+    q = im.quantize(8, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal, total = q.getpalette(), im.size[0] * im.size[1]
+    for n, i in sorted(q.getcolors(), reverse=True):
+        print(f"{hexa(pal[i * 3:i * 3 + 3])}  {100 * n / total:.0f}%")
+    return 0
+
+
+def avatar(caminho, nome, tam=118, circulo="#2F5D62"):
     k, im = 4, None
     if caminho:
         try:
@@ -108,10 +176,11 @@ def avatar(caminho, nome, tam=118):
             print(f"AVISO_FOTO: não consegui abrir a foto ({type(erro).__name__}). Usei as iniciais.")
             im = None
     if im is None:
-        im = Image.new("RGB", (tam * k, tam * k), "#2F5D62")
+        im = Image.new("RGB", (tam * k, tam * k), circulo)
         ps = [p for p in re.sub(r"\b(dra?|doutora?)\b\.?", "", nome, flags=re.I).split() if p[0].isupper()]
         ini = "".join(p[0] for p in (ps[:1] + ps[-1:] if len(ps) > 1 else ps)) or nome[:1].upper()
-        ImageDraw.Draw(im).text((tam * k / 2, tam * k / 2), ini, font=fonte(48 * k, 600), fill="white", anchor="mm")
+        ImageDraw.Draw(im).text((tam * k / 2, tam * k / 2), ini, font=fonte(48 * k, 600),
+                                fill=max(("#0F1419", "#FFFFFF"), key=lambda c: contraste(c, circulo)), anchor="mm")
     mask = Image.new("L", im.size, 0)
     ImageDraw.Draw(mask).ellipse((0, 0, im.size[0] - 1, im.size[1] - 1), fill=255)
     im.putalpha(mask)
@@ -131,8 +200,8 @@ def desenhar_selo(tam=38):
     return im.resize((tam, tam), Image.LANCZOS)
 
 
-def slide(r, texto, i, total, av):
-    fundo, cor, cinza = TEMAS.get(r.get("tema", "claro"), TEMAS["claro"])
+def slide(r, texto, i, total, av, pal):
+    fundo, cor, cinza, destaque = pal
     im = Image.new("RGB", (L, A), fundo)
     d = ImageDraw.Draw(im)
     tam, minimo, larg, cab = (80 if i == 1 else 60), 40, L - 2 * M, 118 + 40
@@ -163,7 +232,7 @@ def slide(r, texto, i, total, av):
         for pedacos in linha:
             for p, g in pedacos:
                 f = b if g else n
-                d.text((x, y + tam), p, font=f, fill=cor, anchor="ls")
+                d.text((x, y + tam), p, font=f, fill=destaque if g else cor, anchor="ls")
                 x += f.getlength(p)
             x += n.getlength(" ")
         y += tam * 1.34
@@ -177,6 +246,8 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
+    if sys.argv[1] == "--cores":
+        return mostrar_cores(sys.argv[2])
     arq = Path(sys.argv[1])
     r = json.loads(arq.read_text(encoding="utf-8"))
     saida = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/mnt/user-data/outputs")
@@ -196,11 +267,13 @@ def main():
             prob.append(f"slide {i}: {len(puro)} letras; máximo {lim}")
         prob += [f"slide {i}: {a}" for a in checar(s)]
     prob += [f"legenda: {a}" for a in checar(r.get("legenda", ""))]
+    *pal, erros = paleta(r)
+    prob += erros
     ims = []
     if not prob:
-        av = avatar(r.get("foto"), r["nome"])
+        av = avatar(r.get("foto"), r["nome"], circulo=pal[3] if r.get("cores") else "#2F5D62")
         for i, s in enumerate(slides, 1):
-            im = slide(r, s, i, len(slides), av)
+            im = slide(r, s, i, len(slides), av, pal)
             if im is None:
                 prob.append(f"slide {i}: o texto não coube; encurte")
             ims.append(im)
