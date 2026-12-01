@@ -74,11 +74,11 @@ Só faça as imagens depois desta resposta. Escreva a frase **pronta** de cada f
 - **Marcar consulta** é convite para conversar com um psiquiatra, sem preço, vaga nem promessa.
 - "Escolhe você": B se ela quer compartilhamento, D se quer conversa. Se ela escrever a própria frase, use a dela. Se já disse o pedido antes, confirme a frase pronta em uma linha.
 
-### Passo 5. Quatro perguntas, uma por vez
+### Passo 5. Cinco perguntas, uma por vez
 Você não tem como saber isso. Nunca adivinhe, não procure na internet e não use o nome da conta do Claude. Pergunte só o que ainda não veio, **uma por mensagem**, nesta ordem:
 
 Pergunta 1:
-> Agora faltam só quatro coisinhas, uma de cada vez.
+> Agora faltam só cinco coisinhas, uma de cada vez.
 >
 > **Qual é o seu @ do Instagram?**
 
@@ -86,9 +86,12 @@ Pergunta 2:
 > **Qual nome está escrito no seu Instagram?** Escreva igualzinho está lá.
 
 Pergunta 3:
-> **Quais são as suas cores?** Escreva ("verde e bege") ou clique no **+** e mande uma imagem com elas, como um post seu ou seu logo. Não tem? Sem problema: escreva "não tenho".
+> **Seu perfil tem o selo azul de verificado?** É aquela bolinha azul com um ✓ do lado do nome. Responda **sim** ou **não**.
 
 Pergunta 4:
+> **Quais são as suas cores?** Escreva ("verde e bege") ou clique no **+** e mande uma imagem com elas, como um post seu ou seu logo. Não tem? Sem problema: escreva "não tenho".
+
+Pergunta 5:
 > **Me manda uma foto sua?** Clique no **+**. Pode ser qualquer uma em que apareça o seu rosto. Se não quiser, escreva "sem foto" e eu uso as iniciais do seu nome.
 
 - Copie nome e @ **letra por letra**: acento, maiúscula, ponto, número e sublinhado. Não acrescente "Dr." nem "Dra." se a pessoa não escreveu.
@@ -118,7 +121,7 @@ Com carrossel, último slide, nome, @ e foto (ou "sem foto") na mão, grave `/tm
 }
 ```
 - `foto`: sem foto, use `null`.
-- `selo` (o azul de verificado): `true` **só** se a pessoa disser que o perfil dela é verificado.
+- `selo`: `true` se a pessoa respondeu que tem o selo azul; `false` se respondeu não ou não sabe.
 - `tema`: "claro"; "escuro" só se pedir fundo preto.
 - `cores`: `null` se não houver cores (ou fundo branco ou preto). Com as cores da pessoa: `{"fundo": "#F6F1E7", "texto": "#1F3A34", "destaque": "#B5673E"}` com as cores da pessoa.
 - Use o texto **exatamente** como foi aprovado. Linha em branco entre ideias = `\n\n`. No máximo 1 `**destaque**` por slide, e só em metade dos slides.
