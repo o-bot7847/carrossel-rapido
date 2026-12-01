@@ -26,23 +26,26 @@ cat /tmp/carrossel/scripts/carrossel.py /tmp/carrossel/banco.md
 ```
 Precisa do Pillow. Se o `git clone` falhar, o mesmo conteúdo está em https://github.com/o-bot7847/carrossel-rapido/archive/refs/heads/main.tar.gz. Se não der para baixar ou rodar, entregue o texto do carrossel e diga que as imagens não puderam ser feitas, e por quê.
 
-### Passo 2. Perguntar (uma mensagem só, exatamente assim)
-Não pergunte o que a pessoa já disse. Foto, nome e @ ficam para o Passo 5: não peça agora.
+### Passo 2. Três perguntas, uma por vez
+**Regra de toda a conversa: uma pergunta por mensagem.** Mande só a pergunta, espere a resposta e então mande a próxima. Nunca junte duas nem antecipe as que vêm depois. Se a pessoa já respondeu alguma, pule essa. Se responder várias de uma vez, aproveite todas. Entre uma e outra, no máximo uma palavra ("Ótimo!").
 
-> Vamos fazer o seu carrossel! Responda do seu jeito, pode ser por áudio:
+Pergunta 1:
+> Vamos fazer o seu carrossel! Vou perguntar uma coisa de cada vez. Pode responder por áudio.
 >
-> **1. O assunto.** Qual pergunta você mais ouviu de paciente nesta semana? Se preferir, escreva "escolhe pra mim".
->
-> **2. O que você quer com ele?**
+> **Sobre o que vai ser?** Conte uma pergunta que você ouviu de paciente nesta semana. Se não lembrar, escreva "escolhe pra mim".
+
+Pergunta 2:
+> **O que você quer com ele?** Responda só a letra.
 > A) que as pessoas compartilhem
 > B) que as pessoas conversem nos comentários
->
-> **3. O jeito de falar:**
+
+Pergunta 3:
+> **Qual jeito de falar?** Responda só a letra.
 > A) acolhedor
 > B) direto
 > C) provocador
 
-Faltou resposta? Use: 2A, 3B. Sem assunto, pergunte só isso. "Escolhe pra mim": pegue um tema do `banco.md`.
+"Tanto faz" ou "não sei": use 2A e 3B e siga. "Escolhe pra mim": pegue um tema do `banco.md`. Foto, nome, @ e cores ficam para o Passo 5.
 
 Se a pessoa contar um **caso de paciente**, tire nome, idade, cidade, profissão e qualquer detalhe que identifique, e transforme em situação geral. Se o assunto for **alguém em risco agora** (quer morrer ou se machucar), não faça carrossel: diga que é acolhimento individual e lembre o CVV 188. Suicídio e autolesão só se o médico pedir, sem método, e com o CVV 188 no último slide.
 
@@ -71,29 +74,30 @@ Só faça as imagens depois desta resposta. Escreva a frase **pronta** de cada f
 - **Marcar consulta** é convite para conversar com um psiquiatra, sem preço, vaga nem promessa.
 - "Escolhe você": B se ela quer compartilhamento, D se quer conversa. Se ela escrever a própria frase, use a dela. Se já disse o pedido antes, confirme a frase pronta em uma linha.
 
-### Passo 5. Pedir foto, nome, @ e cores (a última pergunta)
-**Você não tem como saber isso. Nunca adivinhe, não procure na internet e não use o nome da conta do Claude.** Peça só o que ainda não veio:
+### Passo 5. Quatro perguntas, uma por vez
+Você não tem como saber isso. Nunca adivinhe, não procure na internet e não use o nome da conta do Claude. Pergunte só o que ainda não veio, **uma por mensagem**, nesta ordem:
 
-> Última coisa! Para o post sair com a sua cara, me mande:
+Pergunta 1:
+> Agora faltam só quatro coisinhas, uma de cada vez.
 >
-> **1. Uma foto sua.** Clique no **+** e anexe. Pode ser qualquer uma em que apareça o seu rosto. Se não quiser foto, escreva "sem foto" e eu uso as iniciais do seu nome.
->
-> **2. Seu nome**, escrito igualzinho está no Instagram.
->
-> **3. Seu @**, igualzinho está no Instagram.
->
-> **4. As cores do post:**
-> A) fundo branco
-> B) fundo preto
-> C) **as minhas cores.** Escreva quais são ("verde e bege") ou anexe uma imagem em que elas aparecem: um post seu, seu logo, seu cartão de visita.
+> **Qual é o seu @ do Instagram?**
+
+Pergunta 2:
+> **Qual nome está escrito no seu Instagram?** Escreva igualzinho está lá.
+
+Pergunta 3:
+> **Quais são as suas cores?** Escreva ("verde e bege") ou clique no **+** e mande uma imagem com elas, como um post seu ou seu logo. Não tem? Sem problema: escreva "não tenho".
+
+Pergunta 4:
+> **Me manda uma foto sua?** Clique no **+**. Pode ser qualquer uma em que apareça o seu rosto. Se não quiser, escreva "sem foto" e eu uso as iniciais do seu nome.
 
 - Copie nome e @ **letra por letra**: acento, maiúscula, ponto, número e sublinhado. Não acrescente "Dr." nem "Dra." se a pessoa não escreveu.
 - Se vier um print do perfil, leia o nome e o @ no print e confirme em uma linha antes de seguir. O print não serve de foto: peça a foto, ou use as iniciais se ela preferir.
-- Olhe cada imagem: rosto é a foto do perfil; logo, post ou cartão é para as cores. Se vierem duas fotos de rosto, pergunte qual usar. Faltou só a foto e a pessoa não disse "sem foto"? Peça a foto uma vez.
-- Se ela ainda não disse como quer e falar "pode escolher", use as iniciais, mas nome e @ são obrigatórios.
-- Não respondeu as cores? Use o fundo branco e siga. Disse só "minhas cores" sem dizer quais? Pergunte só isso.
+- Olhe cada imagem: rosto é a foto do perfil; logo, post ou cartão é para as cores. Se vierem duas fotos de rosto, pergunte qual usar. Prometeu a foto e ela não chegou? Peça uma vez.
+- Nome e @ são obrigatórios. Foto e cores, não.
+- "Não tenho", "tanto faz" ou sem resposta de cor: fundo branco, e siga. "Branco" ou "preto": use esse fundo.
 
-**Como montar as cores (opção C)**
+**Como montar as cores da pessoa**
 - Imagem: rode `python3 /tmp/carrossel/scripts/carrossel.py --cores ARQUIVO` **e olhe a imagem**. Use as cores da marca, não as da pele, da foto de fundo ou da tela do celular.
 - Palavras: escolha o tom elegante daquela cor ("verde" de consultório, não verde-limão). Código de cor (#...): use exatamente.
 - `fundo`: a cor mais clara da marca (bege, gelo, rosé). `texto`: a mais escura. `destaque`: a mais marcante, que não seja a mesma do texto. Faltou a clara? Use um tom bem clarinho da cor principal. Faltou a escura? Use um tom bem escuro dela. Não traga cor que não é da pessoa.
@@ -115,8 +119,8 @@ Com carrossel, último slide, nome, @ e foto (ou "sem foto") na mão, grave `/tm
 ```
 - `foto`: sem foto, use `null`.
 - `selo` (o azul de verificado): `true` **só** se a pessoa disser que o perfil dela é verificado.
-- `tema`: "claro" no A, "escuro" no B.
-- `cores`: `null` no A e no B. No C: `{"fundo": "#F6F1E7", "texto": "#1F3A34", "destaque": "#B5673E"}` com as cores da pessoa.
+- `tema`: "claro"; "escuro" só se pedir fundo preto.
+- `cores`: `null` se não houver cores (ou fundo branco ou preto). Com as cores da pessoa: `{"fundo": "#F6F1E7", "texto": "#1F3A34", "destaque": "#B5673E"}` com as cores da pessoa.
 - Use o texto **exatamente** como foi aprovado. Linha em branco entre ideias = `\n\n`. No máximo 1 `**destaque**` por slide, e só em metade dos slides.
 
 ```bash
