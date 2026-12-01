@@ -35,24 +35,39 @@ Não pergunte o que a pessoa já disse. Se a foto já veio, tire a última linha
 > B) direto
 > C) provocador
 >
-> **5. O final:**
-> A) pedir para mandar a alguém
-> B) fazer uma pergunta para responderem
-> C) levar para a legenda
->
-> **6. Uma foto sua** (clique no **+** e anexe). Sem foto, uso suas iniciais.
+> **5. Uma foto sua** (clique no **+** e anexe). Sem foto, uso suas iniciais.
 
-Faltou resposta? Use: 3A, 4B, 5A. Sem nome ou @, pergunte só isso. "Escolhe pra mim": pegue um tema do `banco.md`.
+Faltou resposta? Use: 3A, 4B. Sem nome ou @, pergunte só isso. "Escolhe pra mim": pegue um tema do `banco.md`.
 
 Se a pessoa contar um **caso de paciente**, tire nome, idade, cidade, profissão e qualquer detalhe que identifique, e transforme em situação geral. Se o assunto for **alguém em risco agora** (quer morrer ou se machucar), não faça carrossel: diga que é acolhimento individual e lembre o CVV 188. Suicídio e autolesão só se o médico pedir, sem método, e com o CVV 188 no último slide.
 
 ### Passo 3. Escrever 3 carrosséis
-Três caminhos **de verdade diferentes**, cada um com um molde diferente da tabela, do mais seguro ao mais forte. De 6 a 8 slides. Mostre os três completos, em texto, numerando os slides. Em cima de cada um, só "**Opção 1**", "**Opção 2**", "**Opção 3**". No fim:
+Três caminhos **de verdade diferentes**, cada um com um molde diferente da tabela, do mais seguro ao mais forte. De 6 a 7 slides, **sem o último, o do pedido**: ele é escolhido no Passo 4. Mostre os três em texto, numerando os slides. Em cima de cada um, só "**Opção 1**", "**Opção 2**", "**Opção 3**". No fim:
 
-> Qual você postaria? Responda **1**, **2** ou **3**. Se quiser mudar alguma frase, é só dizer.
+> Qual você postaria? Responda **1**, **2** ou **3**. Se quiser mudar alguma frase, é só dizer. Depois a gente escolhe o último slide.
 
-### Passo 4. Fazer as imagens
-Com a escolha feita, grave `/tmp/carrossel-novo/roteiro.json`:
+### Passo 4. Escolher o último slide (antes de fazer as imagens)
+**Nunca faça as imagens sem esta resposta.** Escreva a frase **pronta** de cada final, já falando do assunto do carrossel escolhido, no jeito de falar escolhido, até 160 letras cada. Troque os parênteses abaixo pelas frases:
+
+> Boa escolha! Agora, o que você quer pedir no último slide?
+>
+> **A) Seguir:** "(frase pronta)"
+> **B) Encaminhar:** "(frase pronta)"
+> **C) Salvar:** "(frase pronta)"
+> **D) Comentar:** "(pergunta fácil de responder)"
+> **E) Ler a legenda:** "(frase pronta)"
+> **F) Marcar consulta:** "(convite discreto)"
+> **G)** Escreva do seu jeito.
+>
+> Responda só a letra. Pode trocar qualquer palavra.
+
+- As frases nascem do assunto e dizem o que a pessoa ganha. Fraco: "Me siga para mais conteúdo." Forte: "Me segue. Aqui eu respondo o que muita gente tem vergonha de perguntar ao psiquiatra."
+- **Comentar** não pede que ninguém conte sintoma, remédio ou diagnóstico em público.
+- **Marcar consulta** é convite para conversar com um psiquiatra, sem preço, vaga nem promessa.
+- "Escolhe você": B se ela quer compartilhamento, D se quer conversa. Se ela escrever a própria frase, use a dela. Se já disse o pedido antes, confirme a frase pronta em uma linha.
+
+### Passo 5. Fazer as imagens
+Com o carrossel e o último slide escolhidos, grave `/tmp/carrossel-novo/roteiro.json`:
 ```json
 {
   "nome": "Dra. Nome Sobrenome",
@@ -75,14 +90,14 @@ python3 /tmp/carrossel/scripts/carrossel.py /tmp/carrossel-novo/roteiro.json
 - `AVISO_FOTO` com arquivo .heic: `pip install -q pillow-heif` e rode de novo.
 - `OK`: **olhe a imagem do CONFERIR.** Rosto cortado no círculo, texto estranho ou errado? Ajuste.
 
-### Passo 5. Entregar
+### Passo 6. Entregar
 Mostre as imagens `slide-01.png` em diante (em `/mnt/user-data/outputs/`), na ordem, e o `carrossel.zip`. Depois:
 
 > Pronto! Seu carrossel está aqui em cima. **No celular**, baixe as imagens uma por uma. **No computador**, baixe o arquivo "carrossel" com todas. Leia tudo antes de postar: quem assina é você.
 >
 > **Legenda para copiar:**
 
-E a legenda num bloco para copiar. Se a opção for trocada depois, refaça só o Passo 4.
+E a legenda num bloco para copiar. Se a opção for trocada depois, refaça o Passo 5. Se trocar de carrossel, passe pelo Passo 4 de novo.
 
 ---
 
@@ -104,7 +119,7 @@ Em 1 segundo precisa dizer **para quem é** e **por que passar para o lado**. Se
 - **No meio, a virada:** a frase que faz a pessoa enxergar diferente. Curta, sozinha no slide.
 - **Depois da virada, o porquê.** Motivo e mecanismo, em português de gente. É o porquê que convence. Adjetivo não.
 - **Entregue o que a capa prometeu.** Quem chegou ao fim sai com algo que pode fazer hoje ou dizer a alguém.
-- **Último slide: um pedido só**, que nasce do assunto. "Mande para quem dorme com o celular na mão" ganha de "compartilhe".
+- **Último slide: um pedido só**, o que o médico escolheu no Passo 4, e que nasce do assunto. "Mande para quem dorme com o celular na mão" ganha de "compartilhe".
 - Até 260 letras por slide. O ideal é de 60 a 180. Uma ideia por slide. Frases de tamanhos diferentes.
 - Palavra de rua: "cabeça que não desliga" antes de "ruminação". Concreto: hora, objeto, frase dita, lugar da casa.
 
@@ -124,7 +139,7 @@ Em 1 segundo precisa dizer **para quem é** e **por que passar para o lado**. Se
 - **Direto:** frase curta, sem rodeio.
 - **Provocador:** abre batendo na crença. Fecha acolhendo a pessoa.
 
-### Nível exigido (não copie, é a régua)
+### Nível exigido (não copie, é a régua; o último slide de cada um é o pedido já escolhido)
 
 **Provocador, molde "a família":**
 1. "Você tem tudo. Está triste por quê?"
@@ -145,18 +160,18 @@ Em 1 segundo precisa dizer **para quem é** e **por que passar para o lado**. Se
 7. Conhece alguém que melhorou e quer parar por conta própria? Mande isto antes que a pessoa decida sem falar com o médico.
 
 ### A legenda
-Primeira linha forte, diferente da capa. De 3 a 6 linhas curtas com algo que o carrossel não disse. Um pedido só, o mesmo do último slide. Até 5 hashtags. Se o final for "legenda", ponha nela o passo a passo.
+Primeira linha forte, diferente da capa. De 3 a 6 linhas curtas com algo que o carrossel não disse. Um pedido só, o mesmo do último slide. Até 5 hashtags. Se o pedido for "ler a legenda", ponha nela o passo a passo.
 
 ### Nunca
 - Inventar número, estudo, porcentagem, caso ou depoimento. Só use dado que o médico der, com a fonte dele.
 - Dose, nome comercial de remédio, mandar parar, trocar ou começar remédio. Decisão é sempre "em consulta".
 - Prometer cura ou resultado. Antes e depois. Diagnóstico pela internet ("se você tem isso, você tem TDAH").
-- Falar mal de colega. Vender consulta, preço ou vaga.
+- Falar mal de colega. Vender consulta, preço ou vaga (o convite discreto da opção F pode).
 - Travessão. Emoji nos slides. "Não é sobre X, é sobre Y". "Spoiler". "E tá tudo bem". "Jornada". Frase de autoajuda que serviria para qualquer assunto.
 - Frase que psiquiatra teria vergonha de assinar na frente dos colegas. Na dúvida clínica, escreva "pode" no lugar de "é".
 
 ### Antes de mostrar, confira
-Leia só as três capas: você pararia de rolar? Cubra o último slide: o pedido cabe só neste assunto? Se uma opção está morna, **jogue fora e escreva outra**.
+Leia só as três capas: você pararia de rolar? Sem o último slide, o carrossel já se sustenta? Se uma opção está morna, **jogue fora e escreva outra**.
 
 ---
 Fonte Inter: licença SIL OFL, arquivo na pasta `fontes/`.

@@ -17,7 +17,8 @@ except Exception:
     pass
 
 L, A, M = 1080, 1350, 96
-TOPO, BASE = 110, A - 150
+TOPO, BASE = 100, A - 140
+RODAPE_POST = 44 + 104  # respiro + barra de ações
 TEMAS = {"claro": ("#FFFFFF", "#0F1419", "#536471"), "escuro": ("#000000", "#E7E9EA", "#8B98A5")}
 FONTE = Path(__file__).resolve().parent.parent / "fontes" / "Inter.ttf"
 AZUL = "#1D9BF0"
@@ -47,7 +48,7 @@ def fonte(tam, peso):
         val = []
         for e in f.get_variation_axes():
             nome = e["name"].decode() if isinstance(e["name"], bytes) else str(e["name"])
-            val.append(peso if "eight" in nome else max(e["minimum"], min(e["maximum"], tam)))
+            val.append(peso if "eight" in nome else max(e["minimum"], min(e["maximum"], 18)))
         f.set_variation_by_axes(val)
     except Exception as erro:
         print(f"AVISO_FONTE: negrito indisponível ({type(erro).__name__})")
@@ -62,7 +63,7 @@ def limpar(t):
 
 def quebrar(texto, tam, largura):
     """Linhas de (pedaços, largura). [] = linha em branco. None = palavra maior que a tela."""
-    n, b = fonte(tam, 400), fonte(tam, 800)
+    n, b = fonte(tam, 430), fonte(tam, 800)
     linhas, neg = [], False
     for par in texto.split("\n"):
         if not par.strip():
@@ -131,30 +132,83 @@ def desenhar_selo(tam=38):
     return im.resize((tam, tam), Image.LANCZOS)
 
 
+X_FORA = [(18.244, 2.25), (21.552, 2.25), (14.325, 10.51), (22.827, 21.75), (16.17, 21.75), (10.956, 14.933),
+          (4.99, 21.75), (1.68, 21.75), (9.41, 12.915), (1.254, 2.25), (8.08, 2.25), (12.793, 8.481)]
+X_DENTRO = [(17.083, 19.77), (18.916, 19.77), (7.084, 4.126), (5.117, 4.126)]
+
+
+@lru_cache(maxsize=None)
+def icone(tipo, cor, tam):
+    """Ícones num quadro de 24 x 24, desenhados grandes e reduzidos."""
+    k = tam * 6 / 24
+    im = Image.new("RGBA", (tam * 6, tam * 6), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    e = max(1, round(1.75 * k))
+
+    def pt(ps):
+        return [(x * k, y * k) for x, y in ps]
+
+    def linha(ps):
+        d.line(pt(ps), fill=cor, width=e, joint="curve")
+        for x, y in pt((ps[0], ps[-1])):
+            d.ellipse((x - e / 2, y - e / 2, x + e / 2, y + e / 2), fill=cor)
+
+    if tipo == "x":
+        d.polygon(pt(X_FORA), fill=cor)
+        d.polygon(pt(X_DENTRO), fill=(0, 0, 0, 0))
+    elif tipo == "responder":
+        arco = [(12 + 9 * math.cos(math.radians(a)), 10.8 + 7.6 * math.sin(math.radians(a))) for a in range(110, 431, 4)]
+        linha(arco + [(8.6, 22), arco[0]])
+    elif tipo == "repostar":
+        linha([(4.5, 7), (4.5, 17), (13, 17)])
+        linha([(1.5, 9.8), (4.5, 6.6), (7.5, 9.8)])
+        linha([(19.5, 17), (19.5, 7), (11, 7)])
+        linha([(16.5, 14.2), (19.5, 17.4), (22.5, 14.2)])
+    elif tipo == "curtir":
+        c = []
+        for g in range(0, 361, 4):
+            t = math.radians(g)
+            c.append((12 + .58 * 16 * math.sin(t) ** 3,
+                      11.2 - .58 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))))
+        linha(c)
+    elif tipo == "ver":
+        for x, y in ((4, 14), (9.3, 6), (14.6, 11), (20, 3.5)):
+            linha([(x, 20.5), (x, y)])
+    elif tipo == "salvar":
+        linha([(5.5, 3.5), (18.5, 3.5), (18.5, 21), (12, 16.5), (5.5, 21), (5.5, 3.5)])
+    elif tipo == "enviar":
+        linha([(12, 15.5), (12, 3.6)])
+        linha([(7.4, 8), (12, 3.4), (16.6, 8)])
+        linha([(3.5, 14.5), (3.5, 20.5), (20.5, 20.5), (20.5, 14.5)])
+    return im.resize((tam, tam), Image.LANCZOS)
+
+
 def slide(r, texto, i, total, av):
     fundo, cor, cinza = TEMAS.get(r.get("tema", "claro"), TEMAS["claro"])
     im = Image.new("RGB", (L, A), fundo)
     d = ImageDraw.Draw(im)
-    tam, minimo, larg, cab = (80 if i == 1 else 60), 40, L - 2 * M, 118 + 46
+    tam, minimo, larg, cab = (80 if i == 1 else 60), 40, L - 2 * M, 118 + 40
     while True:
         linhas = quebrar(texto, tam, larg)
-        if linhas is not None and cab + altura(linhas, tam) <= BASE - TOPO:
+        if linhas is not None and cab + altura(linhas, tam) + RODAPE_POST <= BASE - TOPO:
             break
         tam -= 2
         if tam < minimo:
             return None
-    y = TOPO + (BASE - TOPO - cab - altura(linhas, tam)) / 2
+    y = TOPO + (BASE - TOPO - cab - altura(linhas, tam) - RODAPE_POST) / 2
     im.paste(av, (M, int(y)), av)
     x, tn = M + 118 + 26, 42
-    while fonte(tn, 700).getlength(r["nome"]) > L - M - x - 60 and tn > 26:
+    while fonte(tn, 700).getlength(r["nome"]) > L - M - x - 130 and tn > 26:
         tn -= 2
     d.text((x, y + 38), r["nome"], font=fonte(tn, 700), fill=cor, anchor="lm")
     if r.get("selo") is True:
         s = desenhar_selo()
         im.paste(s, (int(x + fonte(tn, 700).getlength(r["nome"]) + 10), int(y + 19)), s)
     d.text((x, y + 86), r["arroba"], font=fonte(34, 400), fill=cinza, anchor="lm")
+    lx = icone("x", cor, 50)
+    im.paste(lx, (L - M - 50, int(y + 12)), lx)
     y += cab
-    n, b = fonte(tam, 400), fonte(tam, 800)
+    n, b = fonte(tam, 430), fonte(tam, 800)
     for linha in linhas:
         if not linha:
             y += tam * 0.72
@@ -167,6 +221,14 @@ def slide(r, texto, i, total, av):
                 x += f.getlength(p)
             x += n.getlength(" ")
         y += tam * 1.34
+    y += 44
+    traco = "#CFD9DE" if fundo == "#FFFFFF" else "#2F3336"
+    d.line((M, y, L - M, y), fill=traco, width=2)
+    d.line((M, y + 104, L - M, y + 104), fill=traco, width=2)
+    acoes = ("responder", "repostar", "curtir", "ver", "salvar", "enviar")
+    for k, nome in enumerate(acoes):
+        ic = icone(nome, cinza, 46)
+        im.paste(ic, (int(M + 6 + k * (L - 2 * M - 58) / (len(acoes) - 1)), int(y + 29)), ic)
     if i == 1 and total > 1:
         d.text((M, A - 78), "arrasta pro lado →", font=fonte(30, 600), fill=cinza, anchor="lm")
     d.text((L - M, A - 78), f"{i}/{total}", font=fonte(30, 400), fill=cinza, anchor="rm")
