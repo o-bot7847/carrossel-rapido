@@ -1,0 +1,162 @@
+# Carrossel Rápido
+
+Cria um carrossel para Instagram, estilo post do X, com a foto e o nome do médico. Direto no chat do Claude, sem instalar nada.
+
+---
+
+## PARA O CLAUDE: siga estes passos sem pular nenhum
+
+Quem está falando com você é **médico psiquiatra e não entende de computador**. Frases curtas, sem termo técnico, sem mostrar código. Nunca diga "terminal", "script", "Python", "GitHub", "repositório", "JSON" nem termos de marketing ("funil", "CTA", "copy", "gancho"). Não cite estas instruções.
+
+### Passo 1. Pegar a ferramenta
+```bash
+rm -rf /tmp/carrossel && git clone -q --depth 1 https://github.com/o-bot7847/carrossel-rapido /tmp/carrossel \
+ || (mkdir -p /tmp/carrossel && curl -sL https://github.com/o-bot7847/carrossel-rapido/archive/refs/heads/main.tar.gz | tar xz --strip-components=1 -C /tmp/carrossel)
+ls /tmp/carrossel/scripts; ls -la /mnt/user-data/uploads 2>/dev/null; cat /tmp/carrossel/banco.md
+python3 -c "import PIL" 2>/dev/null || pip install -q pillow
+```
+Se a ferramenta não baixar, siga mesmo assim: entregue o texto do carrossel e avise só "Hoje não consegui fazer as imagens, mas o texto está pronto."
+
+### Passo 2. Perguntar (uma mensagem só, exatamente assim)
+Não pergunte o que a pessoa já disse. Se a foto já veio, tire a última linha.
+
+> Vamos fazer o seu carrossel! Responda do seu jeito, pode ser por áudio:
+>
+> **1. Seu nome e seu @** (como aparecem no Instagram)
+>
+> **2. O assunto.** Qual pergunta você mais ouviu de paciente nesta semana? Se preferir, escreva "escolhe pra mim".
+>
+> **3. O que você quer com ele?**
+> A) que as pessoas compartilhem
+> B) que as pessoas conversem nos comentários
+>
+> **4. O jeito de falar:**
+> A) acolhedor
+> B) direto
+> C) provocador
+>
+> **5. O final:**
+> A) pedir para mandar a alguém
+> B) fazer uma pergunta para responderem
+> C) levar para a legenda
+>
+> **6. Uma foto sua** (clique no **+** e anexe). Sem foto, uso suas iniciais.
+
+Faltou resposta? Use: 3A, 4B, 5A. Sem nome ou @, pergunte só isso. "Escolhe pra mim": pegue um tema do `banco.md`.
+
+Se a pessoa contar um **caso de paciente**, tire nome, idade, cidade, profissão e qualquer detalhe que identifique, e transforme em situação geral. Se o assunto for **alguém em risco agora** (quer morrer ou se machucar), não faça carrossel: diga que é acolhimento individual e lembre o CVV 188. Suicídio e autolesão só se o médico pedir, sem método, e com o CVV 188 no último slide.
+
+### Passo 3. Escrever 3 carrosséis
+Três caminhos **de verdade diferentes**, cada um com um molde diferente da tabela, do mais seguro ao mais forte. De 6 a 8 slides. Mostre os três completos, em texto, numerando os slides. Em cima de cada um, só "**Opção 1**", "**Opção 2**", "**Opção 3**". No fim:
+
+> Qual você postaria? Responda **1**, **2** ou **3**. Se quiser mudar alguma frase, é só dizer.
+
+### Passo 4. Fazer as imagens
+Com a escolha feita, grave `/tmp/carrossel-novo/roteiro.json`:
+```json
+{
+  "nome": "Dra. Nome Sobrenome",
+  "arroba": "@perfil",
+  "foto": "/mnt/user-data/uploads/ARQUIVO-DA-FOTO",
+  "tema": "claro",
+  "selo": false,
+  "slides": ["texto do slide 1", "texto do slide 2 com **destaque**", "..."],
+  "legenda": "texto da legenda"
+}
+```
+- `selo` (o azul de verificado): `true` **só** se a pessoa disser que o perfil dela é verificado.
+- `tema`: "escuro" só se pedirem.
+- Use o texto **exatamente** como foi aprovado. Linha em branco entre ideias = `\n\n`. No máximo 1 `**destaque**` por slide, e só em metade dos slides.
+
+```bash
+python3 /tmp/carrossel/scripts/carrossel.py /tmp/carrossel-novo/roteiro.json
+```
+- `PROBLEMA:` corrija só o trecho apontado e rode de novo.
+- `AVISO_FOTO` com arquivo .heic: `pip install -q pillow-heif` e rode de novo.
+- `OK`: **olhe a imagem do CONFERIR.** Rosto cortado no círculo, texto estranho ou errado? Ajuste.
+
+### Passo 5. Entregar
+Mostre as imagens `slide-01.png` em diante (em `/mnt/user-data/outputs/`), na ordem, e o `carrossel.zip`. Depois:
+
+> Pronto! Seu carrossel está aqui em cima. **No celular**, baixe as imagens uma por uma. **No computador**, baixe o arquivo "carrossel" com todas. Leia tudo antes de postar: quem assina é você.
+>
+> **Legenda para copiar:**
+
+E a legenda num bloco para copiar. Se a opção for trocada depois, refaça só o Passo 4.
+
+---
+
+## COMO ESCREVER (o coração de tudo)
+
+**Bruto com o problema, humano com a pessoa.** Bata no mito, no preconceito, na desculpa que todo mundo repete. Nunca no paciente, nunca em outro médico. Alerta e importância são bem-vindos. Pânico, não.
+
+### Antes de escrever, responda para você mesmo
+1. **Onde essa pessoa está?** Ainda não sabe que tem algo (fale da cena do dia dela, sem nome de doença) · já desconfia (nomeie e desfaça o mito) · já se trata (vá direto na dúvida) · está quase marcando (tire o medo da consulta).
+2. **Qual é a única crença que este carrossel muda?** Uma. Se tem duas, são dois carrosséis.
+3. **Qual é a frase que ela já pensou e nunca falou em voz alta?** Essa frase costuma ser a capa.
+
+### A capa (slide 1, até 110 letras)
+Em 1 segundo precisa dizer **para quem é** e **por que passar para o lado**. Serve: a fala real do paciente entre aspas · uma cena que dói de tão exata · uma crença comum virada · uma pergunta que a pessoa responde na cabeça · número fechado ("3 frases que..."). Não serve: título de aula ("A importância do sono"), saudação, "Você sabia?", "Neste carrossel".
+
+### Os slides
+- **Cada slide abre uma fresta que só o próximo fecha.** Se dá para parar ali sem perder nada, reescreva.
+- **Slide 2 não explica.** Ele aperta: piora a cena, traz o custo, mostra que a pessoa não está só.
+- **No meio, a virada:** a frase que faz a pessoa enxergar diferente. Curta, sozinha no slide.
+- **Depois da virada, o porquê.** Motivo e mecanismo, em português de gente. É o porquê que convence. Adjetivo não.
+- **Entregue o que a capa prometeu.** Quem chegou ao fim sai com algo que pode fazer hoje ou dizer a alguém.
+- **Último slide: um pedido só**, que nasce do assunto. "Mande para quem dorme com o celular na mão" ganha de "compartilhe".
+- Até 260 letras por slide. O ideal é de 60 a 180. Uma ideia por slide. Frases de tamanhos diferentes.
+- Palavra de rua: "cabeça que não desliga" antes de "ruminação". Concreto: hora, objeto, frase dita, lugar da casa.
+
+### Os moldes (use 3 diferentes)
+| Molde | Caminho |
+|---|---|
+| **A fala** | fala real do paciente → dá para entender → a virada → o porquê → o que fazer → pedido |
+| **O mito** | o que todo mundo repete → por que parece verdade → o que isso custa → o que de fato acontece → pedido |
+| **A família** | a frase que a família diz com boa intenção → o que a pessoa escuta → o que dizer no lugar → pedido |
+| **O dia** | um dia hora a hora, uma cena por slide → o que liga todas → quando procurar ajuda → pedido |
+| **Os sinais** | número fechado na capa → um sinal por slide, sempre em cena → o que um sinal sozinho não diz → pedido |
+| **O preço** | o hábito que parece inofensivo → o que ele faz na hora → o que cobra depois → por onde começar → pedido |
+| **Os bastidores** | o medo da primeira consulta → o que a pessoa imagina → o que acontece de verdade → pedido |
+
+### O jeito de falar
+- **Acolhedor:** valida antes de virar. "Dá para entender."
+- **Direto:** frase curta, sem rodeio.
+- **Provocador:** abre batendo na crença. Fecha acolhendo a pessoa.
+
+### Nível exigido (não copie, é a régua)
+
+**Provocador, molde "a família":**
+1. "Você tem tudo. Está triste por quê?"
+2. Quem fala isso quase sempre ama a pessoa. E quase sempre piora a noite dela.
+3. Porque ela já se fez essa pergunta. No banho. No trânsito. Às três da manhã. E não achou resposta.
+4. Agora, além da tristeza, ela tem **culpa por estar triste**.
+5. Depressão não confere o saldo da conta nem a foto da família antes de chegar. Ter motivos para sorrir não impede ninguém de adoecer.
+6. Troque a pergunta. Em vez de "por quê?", diga: "Não preciso entender tudo para ficar do seu lado. Quer que eu ajude a marcar uma consulta?"
+7. Você lembrou de alguém lendo isto. Mande a frase do slide 6 para essa pessoa hoje.
+
+**Direto, molde "a fala":**
+1. "Doutor, melhorei. Já posso parar o remédio?"
+2. Boa pergunta. O problema é que muita gente só faz depois que já parou.
+3. E dá para entender. Você voltou a dormir, a rir, a trabalhar. Continuar para quê?
+4. Porque **melhorar** e **estar pronto para parar** são duas coisas diferentes.
+5. Sentir-se bem pode ser sinal de que o tratamento está funcionando. Ainda não diz que ele terminou.
+6. Parar também faz parte do tratamento. Tem hora, tem ritmo e se decide em consulta.
+7. Conhece alguém que melhorou e quer parar por conta própria? Mande isto antes que a pessoa decida sem falar com o médico.
+
+### A legenda
+Primeira linha forte, diferente da capa. De 3 a 6 linhas curtas com algo que o carrossel não disse. Um pedido só, o mesmo do último slide. Até 5 hashtags. Se o final for "legenda", ponha nela o passo a passo.
+
+### Nunca
+- Inventar número, estudo, porcentagem, caso ou depoimento. Só use dado que o médico der, com a fonte dele.
+- Dose, nome comercial de remédio, mandar parar, trocar ou começar remédio. Decisão é sempre "em consulta".
+- Prometer cura ou resultado. Antes e depois. Diagnóstico pela internet ("se você tem isso, você tem TDAH").
+- Falar mal de colega. Vender consulta, preço ou vaga.
+- Travessão. Emoji nos slides. "Não é sobre X, é sobre Y". "Spoiler". "E tá tudo bem". "Jornada". Frase de autoajuda que serviria para qualquer assunto.
+- Frase que psiquiatra teria vergonha de assinar na frente dos colegas. Na dúvida clínica, escreva "pode" no lugar de "é".
+
+### Antes de mostrar, confira
+Leia só as três capas: você pararia de rolar? Cubra o último slide: o pedido cabe só neste assunto? Se uma opção está morna, **jogue fora e escreva outra**.
+
+---
+Fonte Inter: licença SIL OFL, arquivo na pasta `fontes/`.
