@@ -74,11 +74,11 @@ Só faça as imagens depois desta resposta. Escreva a frase **pronta** de cada f
 - **Marcar consulta** é convite para conversar com um psiquiatra, sem preço, vaga nem promessa.
 - "Escolhe você": B se ela quer compartilhamento, D se quer conversa. Se ela escrever a própria frase, use a dela. Se já disse o pedido antes, confirme a frase pronta em uma linha.
 
-### Passo 5. Cinco perguntas, uma por vez
+### Passo 5. Quatro perguntas, uma por vez
 Você não tem como saber isso. Nunca adivinhe, não procure na internet e não use o nome da conta do Claude. Pergunte só o que ainda não veio, **uma por mensagem**, nesta ordem:
 
 Pergunta 1:
-> Agora faltam só cinco coisinhas, uma de cada vez.
+> Agora faltam só quatro coisinhas, uma de cada vez.
 >
 > **Qual é o seu @ do Instagram?**
 
@@ -86,12 +86,9 @@ Pergunta 2:
 > **Qual nome está escrito no seu Instagram?** Escreva igualzinho está lá.
 
 Pergunta 3:
-> **Seu perfil tem o selo azul de verificado?** É aquela bolinha azul com um ✓ do lado do nome. Responda **sim** ou **não**.
-
-Pergunta 4:
 > **Quais são as suas cores?** Escreva ("verde e bege") ou clique no **+** e mande uma imagem com elas, como um post seu ou seu logo. Não tem? Sem problema: escreva "não tenho".
 
-Pergunta 5:
+Pergunta 4:
 > **Me manda uma foto sua?** Clique no **+**. Pode ser qualquer uma em que apareça o seu rosto. Se não quiser, escreva "sem foto" e eu uso as iniciais do seu nome.
 
 - Copie nome e @ **letra por letra**: acento, maiúscula, ponto, número e sublinhado. Não acrescente "Dr." nem "Dra." se a pessoa não escreveu.
@@ -115,13 +112,13 @@ Com carrossel, último slide, nome, @ e foto (ou "sem foto") na mão, grave `/tm
   "foto": "/mnt/user-data/uploads/ARQUIVO-DA-FOTO",
   "tema": "claro",
   "cores": null,
-  "selo": false,
+  "selo": true,
   "slides": ["texto do slide 1", "texto do slide 2 com **destaque**", "..."],
   "legenda": "texto da legenda"
 }
 ```
 - `foto`: sem foto, use `null`.
-- `selo`: `true` se a pessoa respondeu que tem o selo azul; `false` se respondeu não ou não sabe.
+- `selo`: a bolinha azul do visual do post. `true` por padrão; `false` se a pessoa pedir sem.
 - `tema`: "claro"; "escuro" só se pedir fundo preto.
 - `cores`: `null` se não houver cores (ou fundo branco ou preto). Com as cores da pessoa: `{"fundo": "#F6F1E7", "texto": "#1F3A34", "destaque": "#B5673E"}` com as cores da pessoa.
 - Use o texto **exatamente** como foi aprovado. Linha em branco entre ideias = `\n\n`. No máximo 1 `**destaque**` por slide, e só em metade dos slides.
@@ -137,7 +134,7 @@ python3 /tmp/carrossel/scripts/carrossel.py /tmp/carrossel-novo/roteiro.json
 ### Passo 7. Entregar
 Mostre as imagens `slide-01.png` em diante (em `/mnt/user-data/outputs/`), na ordem, e o `carrossel.zip`. Depois:
 
-> Pronto! Seu carrossel está aqui em cima. **No celular**, baixe as imagens uma por uma. **No computador**, baixe o arquivo "carrossel" com todas. Leia tudo antes de postar: quem assina é você. Quer mudar alguma cor? É só me dizer.
+> Pronto! Seu carrossel está aqui em cima. **No celular**, baixe as imagens uma por uma. **No computador**, baixe o arquivo "carrossel" com todas. Leia tudo antes de postar: quem assina é você. Ele sai com a bolinha azul ao lado do nome, que faz parte do visual. Quer sem ela, ou mudar alguma cor? É só me dizer.
 >
 > **Legenda para copiar:**
 
