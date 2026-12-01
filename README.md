@@ -35,17 +35,19 @@ Pergunta 1:
 > **Sobre o que vai ser?** Conte uma pergunta que você ouviu de paciente nesta semana. Se não lembrar, escreva "escolhe pra mim".
 
 Pergunta 2:
-> **O que você quer com ele?** Responda só a letra.
+> **O que você quer com ele?** Responda a letra.
 > A) que as pessoas compartilhem
 > B) que as pessoas conversem nos comentários
+> C) outra coisa: escreva o que você quer
 
 Pergunta 3:
-> **Qual jeito de falar?** Responda só a letra.
+> **Qual jeito de falar?** Responda a letra.
 > A) acolhedor
 > B) direto
 > C) provocador
+> D) outro: escreva como você quer
 
-"Tanto faz" ou "não sei": use 2A e 3B e siga. "Escolhe pra mim": pegue um tema do `banco.md`. Foto, nome, @ e cores ficam para o Passo 5.
+Se a pessoa escrever a própria resposta, com ou sem a letra, **ela manda**: use o que ela escreveu nos três carrosséis, dentro da lista "Nunca", e siga para a próxima pergunta. Se responder só a letra da opção livre, pergunte apenas "Me conta: o que você quer?" (na 2) ou "Me conta: como você quer?" (na 3). "Tanto faz" ou "não sei": use 2A e 3B e siga. "Escolhe pra mim": pegue um tema do `banco.md`. Foto, nome, @ e cores ficam para o Passo 5.
 
 Se a pessoa contar um **caso de paciente**, tire nome, idade, cidade, profissão e qualquer detalhe que identifique, e transforme em situação geral. Se o assunto for **alguém em risco agora** (quer morrer ou se machucar), não faça carrossel: diga que é acolhimento individual e lembre o CVV 188. Suicídio e autolesão só se o médico pedir, sem método, e com o CVV 188 no último slide.
 
@@ -179,6 +181,7 @@ Em 1 segundo precisa dizer **para quem é** e **por que passar para o lado**. Se
 - **Acolhedor:** valida antes de virar. "Dá para entender."
 - **Direto:** frase curta, sem rodeio.
 - **Provocador:** abre batendo na crença. Fecha acolhendo a pessoa.
+- **Outro:** o que a pessoa escreveu ("com humor", "bem técnico", "como eu falo com meus pacientes"). Na dúvida entre dois jeitos, siga as palavras dela.
 
 ### Nível exigido (não copie, é a régua; o último slide de cada um é o pedido já escolhido)
 
