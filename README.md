@@ -18,31 +18,27 @@ python3 -c "import PIL" 2>/dev/null || pip install -q pillow
 Se a ferramenta não baixar, siga mesmo assim: entregue o texto do carrossel e avise só "Hoje não consegui fazer as imagens, mas o texto está pronto."
 
 ### Passo 2. Perguntar (uma mensagem só, exatamente assim)
-Não pergunte o que a pessoa já disse. Se a foto já veio, tire a última linha.
+Não pergunte o que a pessoa já disse. Foto, nome e @ ficam para o Passo 5: não peça agora.
 
 > Vamos fazer o seu carrossel! Responda do seu jeito, pode ser por áudio:
 >
-> **1. Seu nome e seu @** (como aparecem no Instagram)
+> **1. O assunto.** Qual pergunta você mais ouviu de paciente nesta semana? Se preferir, escreva "escolhe pra mim".
 >
-> **2. O assunto.** Qual pergunta você mais ouviu de paciente nesta semana? Se preferir, escreva "escolhe pra mim".
->
-> **3. O que você quer com ele?**
+> **2. O que você quer com ele?**
 > A) que as pessoas compartilhem
 > B) que as pessoas conversem nos comentários
 >
-> **4. O jeito de falar:**
+> **3. O jeito de falar:**
 > A) acolhedor
 > B) direto
 > C) provocador
->
-> **5. Uma foto sua** (clique no **+** e anexe). Sem foto, uso suas iniciais.
 
-Faltou resposta? Use: 3A, 4B. Sem nome ou @, pergunte só isso. "Escolhe pra mim": pegue um tema do `banco.md`.
+Faltou resposta? Use: 2A, 3B. Sem assunto, pergunte só isso. "Escolhe pra mim": pegue um tema do `banco.md`.
 
 Se a pessoa contar um **caso de paciente**, tire nome, idade, cidade, profissão e qualquer detalhe que identifique, e transforme em situação geral. Se o assunto for **alguém em risco agora** (quer morrer ou se machucar), não faça carrossel: diga que é acolhimento individual e lembre o CVV 188. Suicídio e autolesão só se o médico pedir, sem método, e com o CVV 188 no último slide.
 
 ### Passo 3. Escrever 3 carrosséis
-Três caminhos **de verdade diferentes**, cada um com um molde diferente da tabela, do mais seguro ao mais forte. De 6 a 7 slides, **sem o último, o do pedido**: ele é escolhido no Passo 4. Mostre os três em texto, numerando os slides. Em cima de cada um, só "**Opção 1**", "**Opção 2**", "**Opção 3**". No fim:
+Três caminhos **de verdade diferentes**, cada um com um molde diferente da tabela, do mais seguro ao mais forte. De 6 a 7 slides, **sem o último, o do pedido**: ele é escolhido no Passo 4. Mostre os três em texto, numerando os slides. Enquanto não souber se é médico ou médica, não use "doutor", "doutora" nem palavra que marque o gênero de quem assina. Em cima de cada um, só "**Opção 1**", "**Opção 2**", "**Opção 3**". No fim:
 
 > Qual você postaria? Responda **1**, **2** ou **3**. Se quiser mudar alguma frase, é só dizer. Depois a gente escolhe o último slide.
 
@@ -66,8 +62,24 @@ Três caminhos **de verdade diferentes**, cada um com um molde diferente da tabe
 - **Marcar consulta** é convite para conversar com um psiquiatra, sem preço, vaga nem promessa.
 - "Escolhe você": B se ela quer compartilhamento, D se quer conversa. Se ela escrever a própria frase, use a dela. Se já disse o pedido antes, confirme a frase pronta em uma linha.
 
-### Passo 5. Fazer as imagens
-Com o carrossel e o último slide escolhidos, grave `/tmp/carrossel-novo/roteiro.json`:
+### Passo 5. Pedir foto, nome e @ (a última pergunta)
+**Você não tem como saber isso. Nunca adivinhe, não procure na internet e não use o nome da conta do Claude.** Peça só o que ainda não veio:
+
+> Última coisa! Para o post sair com a sua cara, me mande:
+>
+> **1. Sua foto.** Clique no **+** e anexe. De preferência, a mesma do seu perfil, com o rosto bem visível. Se não quiser foto, escreva "sem foto" e eu uso suas iniciais.
+>
+> **2. Seu nome**, escrito igualzinho está no Instagram.
+>
+> **3. Seu @**, igualzinho está no Instagram.
+
+- Copie nome e @ **letra por letra**: acento, maiúscula, ponto, número e sublinhado. Não acrescente "Dr." nem "Dra." se a pessoa não escreveu.
+- Se vier um print do perfil, leia o nome e o @ no print e confirme em uma linha antes de seguir. O print não serve de foto: peça a foto, ou use as iniciais se ela preferir.
+- Se vier mais de uma foto, pergunte qual usar. Faltou só a foto e a pessoa não disse "sem foto"? Peça a foto uma vez.
+- Se ela ainda não disse como quer e falar "pode escolher", use as iniciais, mas nome e @ são obrigatórios.
+
+### Passo 6. Fazer as imagens
+Com carrossel, último slide, nome, @ e foto (ou "sem foto") na mão, grave `/tmp/carrossel-novo/roteiro.json`:
 ```json
 {
   "nome": "Dra. Nome Sobrenome",
@@ -79,6 +91,7 @@ Com o carrossel e o último slide escolhidos, grave `/tmp/carrossel-novo/roteiro
   "legenda": "texto da legenda"
 }
 ```
+- `foto`: sem foto, use `null`.
 - `selo` (o azul de verificado): `true` **só** se a pessoa disser que o perfil dela é verificado.
 - `tema`: "escuro" só se pedirem.
 - Use o texto **exatamente** como foi aprovado. Linha em branco entre ideias = `\n\n`. No máximo 1 `**destaque**` por slide, e só em metade dos slides.
@@ -90,14 +103,14 @@ python3 /tmp/carrossel/scripts/carrossel.py /tmp/carrossel-novo/roteiro.json
 - `AVISO_FOTO` com arquivo .heic: `pip install -q pillow-heif` e rode de novo.
 - `OK`: **olhe a imagem do CONFERIR.** Rosto cortado no círculo, texto estranho ou errado? Ajuste.
 
-### Passo 6. Entregar
+### Passo 7. Entregar
 Mostre as imagens `slide-01.png` em diante (em `/mnt/user-data/outputs/`), na ordem, e o `carrossel.zip`. Depois:
 
 > Pronto! Seu carrossel está aqui em cima. **No celular**, baixe as imagens uma por uma. **No computador**, baixe o arquivo "carrossel" com todas. Leia tudo antes de postar: quem assina é você.
 >
 > **Legenda para copiar:**
 
-E a legenda num bloco para copiar. Se a opção for trocada depois, refaça o Passo 5. Se trocar de carrossel, passe pelo Passo 4 de novo.
+E a legenda num bloco para copiar. Se a opção for trocada depois, refaça o Passo 6. Se trocar de carrossel, passe pelo Passo 4 de novo.
 
 ---
 
